@@ -52,10 +52,8 @@ public class ProfileTypeSelectFragment extends Fragment {
     }
 
     private void tryInstall(Class<? extends Fragment> fragmentClass, String tag){
-        if(!hasOnlineProfile()){
-            hasNoOnlineProfileDialog(requireActivity());
-        } else {
-            Tools.swapFragment(requireActivity(), fragmentClass, tag, null);
-        }
+        // Installing a modded instance does not require a Microsoft account.
+        // Authentication is only relevant when launching online Minecraft sessions.
+        Tools.swapFragment(requireActivity(), fragmentClass, tag, null);
     }
 }
